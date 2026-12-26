@@ -1,19 +1,20 @@
-# Context Tools (VS Code / VSCodium)
+# Context Tools
 
-LLM-friendly copy utilities for your codebase. Quickly copy the **current file**, **selection**, **all open editors**, the **project tree**, and even **Problems** (diagnostics) — all as tidy fenced blocks that are easy to paste into chats or issues.
+**[Install it in VS Code](https://marketplace.visualstudio.com/items?itemName=lucashenriquediniz.vscode-context-tools)** · Copies your code ready to paste in a chat with an AI, in an issue or in a message. The current file, a selection, every open file, the tree of the project or the list of problems, each with its path on top.
 
-[Download](https://marketplace.visualstudio.com/items?itemName=lucashenriquediniz.vscode-context-tools)
+This is what lands on the clipboard:
 
-## Why
+````text
+``` PATH: src/app/page.tsx
+/* { ... imports ... } */
 
-When asking for help (or filing a bug), you often need a small stack of files plus a sense of the project structure. This extension automates that:
+export default function Page() {
+  return <div>Hello</div>;
+}
+```
+````
 
-- Adds a `PATH:` header to each fence so readers immediately know which file they’re seeing.
-- Optionally strips or placeholders the import lines to reduce noise for LLMs.
-- Builds a compact project **tree** with sensible ignores.
-- Can include **Problems** (errors/warnings) alongside your code.
-
----
+It can leave the imports out, ignores folders such as `node_modules`, and puts errors and warnings next to the code when you ask.
 
 ## Commands (Command Palette)
 
@@ -39,19 +40,7 @@ When asking for help (or filing a bug), you often need a small stack of files pl
 - **Copy Open Editors:** `Ctrl+Alt+M` (`Cmd+Alt+M`)
 - **Copy Project Tree:** `Ctrl+Alt+T` (`Cmd+Alt+T`)
 
----
-
 ## Output Examples
-
-### File fence
-
-``` PATH: src/app/page.tsx
-/* { ... imports ... } */
-
-export default function Page() {
-  return <div>Hello</div>;
-}
-```
 
 ### Problems list
 
@@ -73,8 +62,6 @@ my-project
 │     └─ util.ts
 └─ package.json
 ```
-
----
 
 ## Settings
 
@@ -112,8 +99,6 @@ my-project
   _Default:_ `"selected-or-open"`.
 - `ctxtools.doc.title`: title template. _Default:_ `"${workspace} Context"`.
 
----
-
 ## Development
 
 1. `npm install`
@@ -126,15 +111,11 @@ my-project
 
 The extension uses modern TS settings (e.g., `es2021` libs) so methods like `String.prototype.replaceAll` work. If you change `tsconfig.json`, keep that in mind.
 
----
-
 ## Notes & Limitations
 
 - Clipboard is **plain text**. To **attach files** to chats, drag-and-drop from your OS instead.
 - Very large selections or many open editors produce large clipboards; consider using the Markdown doc command to bundle context more compactly.
 
----
-
 ## License
 
-MIT
+[MIT](LICENSE)
